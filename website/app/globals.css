@@ -620,52 +620,15 @@ a {
 }
 
 .brandMark {
-  position: relative;
-  display: grid;
-  grid-template-columns: 15px 1fr;
-  gap: 1px;
-  width: 55px;
-  height: 38px;
-  place-items: center;
-  overflow: hidden;
-  border: 1px solid rgba(223, 243, 255, 0.75);
-  border-radius: 9px;
-  background: var(--white);
-  color: var(--black);
-  box-shadow:
-    inset 5px 0 0 var(--teal),
-    0 0 0 0 rgba(47, 131, 197, 0);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.74rem;
-  font-weight: 900;
-  letter-spacing: -0.04em;
-  transition: box-shadow 180ms ease, transform 180ms ease;
-}
-
-.brandNote {
-  color: var(--teal-dark);
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 1.15rem;
-  line-height: 1;
-}
-
-.brandMark::after {
-  content: "";
-  position: absolute;
-  right: -12px;
-  bottom: -14px;
-  width: 28px;
-  height: 28px;
-  border: 1px solid rgba(47, 131, 197, 0.45);
-  border-radius: 50%;
+  display: block;
+  flex: none;
+  transition: filter 180ms ease, transform 180ms ease;
 }
 
 .brand:hover .brandMark,
 .brand:focus-visible .brandMark {
   transform: translateY(-1px);
-  box-shadow:
-    inset 5px 0 0 var(--teal),
-    0 0 0 5px rgba(47, 131, 197, 0.15);
+  filter: drop-shadow(0 0 7px rgba(113, 220, 255, 0.35));
 }
 
 .brandName {
@@ -4706,12 +4669,6 @@ body {
   background: linear-gradient(90deg, transparent 0 5%, var(--signal) 18%, transparent 42% 70%, rgba(149, 135, 255, 0.65) 88%, transparent 96%);
   opacity: 0.65;
   pointer-events: none;
-}
-
-.brandMark {
-  border-color: rgba(168, 237, 255, 0.9);
-  background: linear-gradient(145deg, #ffffff 35%, #dff8ff);
-  box-shadow: inset 5px 0 0 var(--teal), 0 0 26px rgba(113, 220, 255, 0.18);
 }
 
 .brandName small { color: var(--signal); }

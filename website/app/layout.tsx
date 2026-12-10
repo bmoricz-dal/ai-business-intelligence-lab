@@ -16,11 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title,
     description,
     icons: {
-      icon: [
-        { url: "/icon.svg?v=dal-music-2", type: "image/svg+xml" },
-        { url: "/favicon.svg?v=dal-music-2", type: "image/svg+xml" },
-      ],
-      shortcut: "/icon.svg?v=dal-music-2",
+      icon: [{ url: "/dal-mark.png", type: "image/png", sizes: "128x128" }],
     },
     openGraph: {
       type: "website",

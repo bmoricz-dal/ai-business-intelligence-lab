@@ -47,6 +47,16 @@ test("serves every top-level research section as a separate page", async () => {
   }
 });
 
+test("uses the DAL music note in the header and as the favicon", async () => {
+  const html = await (await render()).text();
+  assert.match(html, /<img(?=[^>]*class="brandMark")(?=[^>]*src="\/dal-mark\.png")/);
+  assert.match(html, /<link[^>]*rel="icon"[^>]*href="[^"]*\/dal-mark\.png"/);
+  assert.doesNotMatch(html, /rel="icon"[^>]*\.svg/);
+  const icon = await readFile(new URL("../dist/client/dal-mark.png", import.meta.url));
+  assert.equal(icon.readUInt32BE(16), 128);
+  assert.equal(icon.readUInt32BE(20), 128);
+});
+
 test("keeps headings linked to pages and restores accessible dropdown toggles", async () => {
   for (const [path] of routes) {
     const html = await (await render(path)).text();

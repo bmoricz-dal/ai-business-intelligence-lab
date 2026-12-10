@@ -19,9 +19,7 @@ export function SiteHeader({ active }: { active: NavigationLabel }) {
   return (
     <header className="siteHeader pageSiteHeader">
       <Link className="brand" href="/" aria-label="DAL Data and AI Lab home">
-        <span className="brandMark" aria-hidden="true">
-          <span className="brandNote">♪</span><span>DAL</span>
-        </span>
+        <Image className="brandMark" src="/dal-mark.png" width={46} height={46} alt="" loading="eager" unoptimized />
         <span className="brandName">
           <strong>DAL Data &amp; AI Lab</strong><small>SME intelligence</small>
         </span>
