@@ -1,0 +1,23 @@
+.desk{background:#f8f7f1;color:#102f3c;padding:0 max(5vw,calc((100vw - 1140px)/2)) 3rem;font:17px/1.55 system-ui,sans-serif;overflow-wrap:anywhere}
+.desk nav,.desk .trail{display:flex;align-items:center;gap:4px 22px;flex-wrap:wrap;border-bottom:1px solid #879999;font-size:15px;padding:12px 0}
+.desk nav strong{font:900 34px Georgia;letter-spacing:-2px;margin-right:auto}
+.desk a{color:#075b62;text-decoration:underline;text-underline-offset:4px;font-weight:650}
+.desk nav a{padding:10px 0;text-decoration:none}
+.desk a:hover,.desk a[aria-current]{text-decoration:underline}
+.desk a:focus-visible{outline:3px solid #db6812;outline-offset:4px}
+.desk .switch{background:#143845;color:white;padding:8px 14px}
+.desk .folio,.desk b{font:700 13px/1.6 system-ui;letter-spacing:.055em;text-transform:uppercase}
+.desk .folio{padding:16px 0 24px;color:#844025}
+.desk .spread{display:grid;grid-template-columns:1.55fr 1fr;gap:5%;align-items:center;padding:2vw 0 3vw}
+.desk h1,.desk .spread h2{font:500 clamp(36px,4.7vw,72px)/1.05 Georgia,serif;letter-spacing:-.037em;margin:16px 0}
+.desk .spread :is(h1,h2) a{font:inherit;text-decoration:none;color:inherit}
+.desk p{font:400 19px/1.55 system-ui;margin:16px 0;color:inherit}
+.desk figure{margin:0;background:#103641;color:#fff;padding:clamp(22px,3vw,48px)}
+.desk figure div{background:#375762;height:15px}
+.desk i{display:block;height:100%;background:#79e0ca}
+.desk figure div+ p+i,.desk figure div:last-of-type i{background:#ffbb81}
+.desk figcaption{font-size:14px;margin-top:30px}
+.desk figure a{color:white}
+.desk .reading{max-width:680px;margin:2rem auto}
+.desk .reading h2{font:600 30px/1.2 Georgia;margin-top:32px}
+@media(max-width:780px){.desk .spread{display:block}.desk figure{margin:24px 0}.desk nav{gap:0 15px}.desk nav strong{width:100%}.desk{padding-inline:6vw}}

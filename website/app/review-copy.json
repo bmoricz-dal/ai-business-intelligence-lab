@@ -1,0 +1,26 @@
+{
+  "en": {
+    "title": "Eurostat’s 2026 AI figures leave out firms with fewer than 10 people",
+    "intro": "Among businesses covered by Eurostat’s 2026 survey, 17.5% used AI in Hungary and 32.5% across the EU, a gap of 15 percentage points.",
+    "scope": "The survey covers selected sectors and counts self-employed people towards its 10-person minimum. A six-person business looking for a benchmark won’t find firms its own size in these figures.",
+    "analysis": "Using AI to analyse text or automate a workflow counts. The figures alone cannot explain the gap or tell a business whether an AI tool will save time or pay for itself.",
+    "caseTitle": "From the lab · A fictional bid",
+    "bid": "Clause 2.1 requires evidence of three comparable refurbishment projects. The bid documents two. Hold the bid until the third is documented. The reviewer who flags the missing reference has done the job, even if the check took longer.",
+    "trial": "Before assessing a tool, establish how the team works today. Take an unfamiliar fictional bid and check it against the requirements, first without a checklist and then with one. Record minutes and missed requirements for each pass. Reverse the order on a fresh case. Familiarity may still affect the result. This exercise compares review methods. It cannot isolate the effect of AI.",
+    "limit": "The exercise works with Hungarian documents too. UK firms can try it, though the EU rate is no UK benchmark. The current lab is in English."
+  },
+  "hu": {
+    "title": "A tíz főnél kisebb cégek kimaradnak az Eurostat 2026-os vállalati MI-felméréséből",
+    "intro": "A felmérés körébe tartozó vállalkozások közül 2026-ban Magyarországon 17,5%, az EU egészében 32,5% használt mesterséges intelligenciát. A különbség 15 százalékpont.",
+    "scope": "A felmérés csak bizonyos ágazatokra terjed ki. A tízfős létszámhatárba az önfoglalkoztatók is beleszámítanak. Egy hatfős cég így ezekből az adatokból nem tudja meg, hogy a hozzá hasonló méretű vállalkozások milyen arányban használnak MI-t.",
+    "analysis": "Az MI-vel végzett szövegelemzés és a munkafolyamatok MI-alapú automatizálása is beleszámít az arányba. Az adatok önmagukban nem magyarázzák a különbséget. Az sem derül ki belőlük, hogy egy adott cégnél mennyi időt takarítana meg egy MI-eszköz, vagy megtérülne-e a beszerzése.",
+    "caseTitle": "A DAL laborjából · Egy fiktív ajánlat",
+    "bid": "A kiírás 2.1. pontja három hasonló felújítási munkáról kér referenciát. Az ajánlatban csak kettőre van igazolás. Az ajánlatot csak a harmadik referencia igazolása után szabad benyújtani. A hiány feltárása akkor is eredmény, ha az ellenőrzés tovább tartott.",
+    "trial": "Egy új eszköz értékelése előtt érdemes felmérni a jelenlegi gyakorlatot. A próbához egy addig ismeretlen, fiktív ajánlatot kell összevetni a kiírással, először ellenőrzőlista nélkül, majd listával. Mindkét alkalommal érdemes feljegyezni az időt percben és az észrevétlenül maradt hiányosságok számát. Egy másik ajánlatnál célszerű megfordítani a sorrendet. Az anyag ismerete így is befolyásolhatja az eredményt. A próba két ellenőrzési módszert hasonlít össze. Az MI önálló hatása ebből nem állapítható meg.",
+    "limit": "A próba magyar nyelvű iratokkal is elvégezhető. Brit cégek is alkalmazhatják, de az uniós arányból nem lehet következtetni a britre. A DAL szimulációja jelenleg angol nyelvű."
+  },
+  "sources": [
+    "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261215-2",
+    "https://ec.europa.eu/eurostat/statistics-explained/SEPDF/cache/106920.pdf?v=6523443589911769"
+  ]
+}

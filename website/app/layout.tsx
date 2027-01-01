@@ -1,3 +1,4 @@
+import { DocumentLanguage } from "./document-language";
 import type { Metadata } from "next";
 import { EditorialExperience } from "./editorial-experience";
 import "./globals.css";
@@ -15,9 +16,6 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase,
     title,
     description,
-    icons: {
-      icon: [{ url: "/dal-mark.png", type: "image/png", sizes: "128x128" }],
-    },
     openGraph: {
       type: "website",
       title,
@@ -41,11 +39,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <DocumentLanguage>
+      <head>
+        {/* Keep the browser request on this origin. Metadata icons resolve against production metadataBase. */}
+        <link rel="icon" href="/dal-mark.png" type="image/png" sizes="128x128" />
+      </head>
       <body>
         <EditorialExperience />
         {children}
       </body>
-    </html>
+    </DocumentLanguage>
   );
 }

@@ -5151,6 +5151,11 @@ body {
 .tenderWorkspace > header { display:grid; grid-template-columns:1fr auto; gap:2rem; padding:2rem; border-bottom:1px solid #2a4c40; }.tenderWorkspace > header span,.tenderStageIntro span,.tenderPlanner span,.tenderDraft span,.tenderAssurance span { color:#e1b04f; font:750 .64rem/1.4 ui-monospace,monospace; letter-spacing:.09em; }.tenderWorkspace h2 { margin:.4rem 0; }.tenderWorkspace p { color:rgba(255,255,255,.62); line-height:1.55; }
 .tenderStatus { min-width:160px; }.tenderStatus span,.tenderStatus strong { display:block; }.tenderStatus strong { margin:.3rem 0; font-size:1.8rem; }.tenderStatus i { display:block; width:160px; height:5px; background:#20382f; }.tenderStatus b { display:block; height:100%; background:#e1b04f; }
 .tenderWorkspace > nav { display:grid; grid-template-columns:repeat(6,1fr); border-bottom:1px solid #2a4c40; }.tenderWorkspace > nav button { min-height:82px; padding:.8rem; color:rgba(255,255,255,.58); background:transparent; border:0; border-right:1px solid #233f35; cursor:pointer; }.tenderWorkspace > nav button span { display:block; margin-bottom:.35rem; color:#e1b04f; font-size:.65rem; }.tenderWorkspace > nav button.active { color:#fff; background:#17372c; box-shadow:inset 0 -3px #e1b04f; }
+/* Leave room for the sticky site header, including its two-row mobile layout. */
+.tenderWorkspace > nav,
+.tenderStageIntro,
+.tenderStageIntro h3,
+.tenderStageIntro span { scroll-margin-top: 120px; }
 .tenderStageIntro { display:flex; justify-content:space-between; gap:2rem; padding:2rem; }.tenderStageIntro h3 { margin:.35rem 0; font-size:2rem; }.tenderStageIntro > strong { align-self:center; padding:.7rem 1rem; border-radius:.35rem; font-size:.75rem; }.tenderStageIntro .hold { color:#f2c875; background:#4b3513; }.tenderStageIntro .ready { color:#8be6b8; background:#173d2c; }
 .tenderGate,.tenderRequirementList,.tenderDraft,.tenderAssurance { margin:0 2rem 2rem; }.tenderGate { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; }.tenderGate article,.tenderDraft article,.tenderDraft aside { padding:1.4rem; border:1px solid #2a4c40; background:#10241d; }.tenderGate span,.tenderGate strong { display:block; }.tenderGate span { color:#e1b04f; font-size:.72rem; }.tenderGate strong { margin:.6rem 0; }
 .tenderRequirementList { display:grid; gap:.7rem; }.tenderRequirementList article { display:grid; grid-template-columns:1fr auto; gap:1rem; align-items:center; padding:1.2rem; border:1px solid #2a4c40; background:#10241d; }.tenderRequirementList span,.tenderRequirementList strong { display:block; }.tenderRequirementList span { color:#e1b04f; font:700 .62rem/1.4 ui-monospace,monospace; }.tenderRequirementList strong { margin:.4rem 0; }.tenderRequirementList p { margin:0; font-size:.82rem; }.tenderRequirementList button,.tenderWorkspace > footer button { padding:.75rem 1rem; color:#fff; background:#17372c; border:1px solid #477261; border-radius:.35rem; cursor:pointer; }.tenderRequirementList button[aria-pressed="true"] { color:#10251d; background:#8be6b8; border-color:#8be6b8; }
@@ -7033,4 +7038,9 @@ main .landscapeStoryCopy { animation: none; opacity: 1; transform: none; }
 
 @media (max-width: 700px), (prefers-reduced-motion: reduce) {
   :root { --dal-trace-art: url("/dal-traces-static.svg"); }
+}
+
+.brand .dalWord, .siteFooter .dalWord, .desk nav strong {
+  font: bold 34px/1 Georgia, serif;
+  letter-spacing: -.07em;
 }

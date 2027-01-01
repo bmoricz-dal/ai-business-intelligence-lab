@@ -18,14 +18,11 @@ export const PUBLIC_REPOSITORY =
 export function SiteHeader({ active }: { active: NavigationLabel }) {
   return (
     <header className="siteHeader pageSiteHeader">
-      <Link className="brand" href="/" aria-label="DAL Data and AI Lab home">
-        <Image className="brandMark" src="/dal-mark.png" width={46} height={46} alt="" loading="eager" unoptimized />
-        <span className="brandName">
-          <strong>DAL Data &amp; AI Lab</strong><small>SME intelligence</small>
-        </span>
+      <Link className="brand" href="/" aria-label="DAL home">
+        <strong className="dalWord">DAL</strong>
       </Link>
       <nav className="pageNavigation desktopNavigation" aria-label="Main navigation">
-        <Link aria-current={active === "Overview" ? "page" : undefined} href="/">Overview</Link>
+        <Link aria-current={active === "Overview" ? "page" : undefined} href="/research">Overview</Link>
         <Link aria-current={active === "News" ? "page" : undefined} href="/news">News</Link>
         <NavDropdown
           active={active === "About"}
@@ -91,11 +88,11 @@ export function SiteFooter() {
   return (
     <footer className="siteFooter pageSiteFooter">
       <div>
-        <strong>DAL Data &amp; AI Lab</strong>
+        <strong className="dalWord">DAL</strong>
         <span>Decision-ready UK SME AI adoption intelligence</span>
       </div>
       <nav aria-label="Footer navigation">
-        <Link href="/">Overview</Link>
+        <Link href="/research">Overview</Link>
         <Link href="/about">About</Link>
         <Link href="/news">News</Link>
         <Link href="/methods">Methods</Link>

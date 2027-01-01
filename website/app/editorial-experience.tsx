@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 
 type OutlineItem = {
   id: string;
@@ -19,10 +19,31 @@ function slugify(value: string, fallback: string) {
 
 export function EditorialExperience() {
   const pathname = usePathname();
+  const router = useRouter();
   const progressRef = useRef<HTMLSpanElement>(null);
   const [items, setItems] = useState<OutlineItem[]>([]);
   const [activeId, setActiveId] = useState("");
   const [navigatorMount, setNavigatorMount] = useState<HTMLElement | null>(null);
+
+  useEffect(() => {
+    function followResearchBookmark() {
+      const { pathname, search, hash } = window.location;
+      if (hash !== "#accounting-research" && hash !== "#future") return;
+
+      if (pathname === "/") {
+        // Replace the stale entry so Back skips the redirect.
+        router.replace("/research" + search + hash, { scroll: false });
+      } else if (pathname === "/research") {
+        // The router may commit the URL before the target mounts, also on Forward.
+        document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: "instant" });
+      }
+    }
+
+    followResearchBookmark();
+    if (pathname !== "/") return;
+    window.addEventListener("hashchange", followResearchBookmark);
+    return () => window.removeEventListener("hashchange", followResearchBookmark);
+  }, [pathname, router]);
 
   useEffect(() => {
     const main = document.querySelector("main");
