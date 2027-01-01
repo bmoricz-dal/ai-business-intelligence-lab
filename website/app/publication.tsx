@@ -24,18 +24,18 @@ function Navigation({locale, reader, foot = false}: Language & {reader: boolean;
   </nav>;
 }
 
-function Masthead({locale,reader}: Language & {reader:boolean}) {
+function Masthead({locale,reader,day}: Language & {reader:boolean;day?:string}) {
   const t = translate(locale);
   const nav = <Navigation locale={locale} reader={reader}/>;
   return <header className="wrap">
     <div className="mast">
       <details><summary>☰  {t("Menu","Menü")}</summary>{nav}</details>
       <div className="date"><b>{t("Business intelligence","Üzleti elemzések")}</b>
-        <time dateTime="2026-12-30">{t("Wednesday, 30 December 2026","2026. december 30., szerda")}</time></div>
+        <time dateTime={day||"2026-12-30"}>{day?new Date(day+"T12:00:00Z").toLocaleDateString(locale==="hu"?"hu-HU":"en-GB",{dateStyle:"full",timeZone:"UTC"}):t("Wednesday, 30 December 2026","2026. december 30., szerda")}</time></div>
       <a className="dalWord" href={home(locale)}>DAL</a>
       <div className="languages"><b>{t("Analysis","Elemzés")}</b>
         {(["en","hu"] as const).map(lang => <a key={lang} lang={lang} hrefLang={lang}
-          href={(reader ? (lang==="hu"?"/hu":"")+slug : home(lang))}
+          href={(reader ? (lang==="hu"?"/hu":"")+(day?"/brief/"+day:slug) : home(lang))}
           aria-current={lang===locale?"page":undefined}>{lang.toUpperCase()}</a>)}</div>
     </div>{nav}
   </header>;
@@ -175,4 +175,25 @@ export function Publication({locale,reader}: Language & {reader:boolean}) {
       <div>{t("Enquiries closed","A kapcsolatfelvétel szünetel")}<span>DAL-20261230-01　·　{proof}</span></div>
     </div></footer>
   </div>;
+}
+
+export function DailyPage({article:a,locale,reader}:Language & {article:import("../db/news").Daily;reader:boolean}){
+ const c=a[locale], t=translate(locale), prefix=locale==="hu"?"/hu":"";
+ return <div className="publication" lang={locale}>
+ <a className="skipLink" href="#main">{t("Skip to content","Ugrás a tartalomra")}</a>
+ <Masthead locale={locale} reader={reader} day={a.date}/>
+ <main id="main"><article data-daily={a.date}>
+ <header className={reader?"reader":"lead"}><div className="wrap" style={{paddingBlock:"clamp(28px,5vw,70px)"}}>
+ <b>{c.label}</b><h1 style={{maxWidth:"26ch"}}>{c.headline}</h1>
+ <p style={{maxWidth:"66ch",fontSize:"clamp(19px,2vw,24px)",marginBottom:24}}>{c.lead}</p>
+ {reader?<small>{t("DAL Research & Intelligence · AI-assisted","DAL Research & Intelligence · MI segítségével készült")}</small>:<a className="action" href={prefix+"/brief/"+a.date}>{t("Read the analysis","A teljes elemzés")}</a>}
+ </div></header>
+ {reader&&<div className="wrap">
+ <div className="story"><h2>{t("What changed","Mi változott?")}</h2><section>{c.body.map((p,i)=><p key={i} style={{marginBottom:20}}>{p}</p>)}</section>
+ <aside><b>{t("Limits","Korlátok")}</b><p>{c.limitations}</p></aside></div>
+ <section className="peach" style={{padding:"5%"}}><h3>{t("What to do","Gyakorlati javaslat")}</h3><p style={{marginTop:16,maxWidth:"65ch",fontSize:20}}>{c.action}</p></section>
+ <section id="sources" style={{paddingBlock:36}}><h2>{t("Sources","Források")}</h2>{a.sources.map(s=><a key={s.url} className="more" href={s.url} rel="noreferrer">{s.title}</a>)}</section></div>}
+ </article>
+ <div className="wrap"><a className="more" href={prefix+slug}>{copy[locale].title}</a></div>
+ {!reader&&<Practice locale={locale}/>}</main><footer><div className="wrap"><a className="dalWord" href={home(locale)}>DAL</a><Navigation locale={locale} reader={reader} foot/></div></footer></div>
 }

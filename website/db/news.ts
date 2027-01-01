@@ -28,3 +28,24 @@ export async function publishedEdition(date: string): Promise<{ available: boole
     return { available: false, edition: null };
   }
 }
+
+type Copy = { headline:string; lead:string; label:string; body:string[]; action:string; limitations:string };
+export type Daily = { date:string; en:Copy; hu:Copy; sources:{title:string;url:string}[] };
+export async function dailyFeed(day?:string):Promise<Daily[]> {
+  const db=databaseContext.getStore();
+  if (!db) return [];
+  try {
+    const query=db.prepare("SELECT day, article FROM dal_daily WHERE published_at IS NOT NULL AND approved_at IS NOT NULL " +
+      (day ? "AND day=? " : "") + "ORDER BY day DESC LIMIT 60");
+    const rows=await (day?query.bind(day):query).all<{day:string;article:string}>();
+    return rows.results.flatMap(row=>{
+      try {
+        const a:Daily=JSON.parse(row.article);
+        const valid=(s:unknown)=>typeof s==="string" && s.trim().length>0;
+        return a.date===row.day && /^\d{4}-\d{2}-\d{2}$/.test(a.date) &&
+          [a.en,a.hu].every(c=>[c.headline,c.label,c.lead,c.action,c.limitations].every(valid)&&Array.isArray(c.body)&&c.body.length&&c.body.every(valid)) &&
+          Array.isArray(a.sources)&&a.sources.length&&a.sources.every(s=>valid(s.title)&&new URL(s.url).protocol==="https:")?[a]:[];
+      } catch {return []}
+    });
+  } catch {console.error("DAL daily feed unavailable");return []}
+}
