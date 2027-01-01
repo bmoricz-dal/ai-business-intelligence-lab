@@ -20,7 +20,7 @@ async function render(path = "/") {
 }
 
 const routes = [
-  ["/", "Overview"],
+  ["/research", "Overview"],
   ["/about", "About"],
   ["/ai-in-business", "AI in business"],
   ["/sectors", "Sectors"],
@@ -47,10 +47,10 @@ test("serves every top-level research section as a separate page", async () => {
   }
 });
 
-test("uses the DAL music note in the header and as the favicon", async () => {
+test("uses the plain DAL wordmark and retains the local music note favicon", async () => {
   const html = await (await render()).text();
-  assert.match(html, /<img(?=[^>]*class="brandMark")(?=[^>]*src="\/dal-mark\.png")/);
-  assert.match(html, /<link[^>]*rel="icon"[^>]*href="[^"]*\/dal-mark\.png"/);
+  assert.match(html, /class="dalWord"[^>]*>DAL<\/a>/);
+  assert.match(html, /<link[^>]*rel="icon"[^>]*href="\/dal-mark\.png"/);
   assert.doesNotMatch(html, /rel="icon"[^>]*\.svg/);
   const icon = await readFile(new URL("../dist/client/dal-mark.png", import.meta.url));
   assert.equal(icon.readUInt32BE(16), 128);
@@ -323,8 +323,8 @@ test("presents accounting AI adoption journeys with evidence boundaries", async 
   assert.doesNotMatch(html, /guaranteed ROI|proves AI reduces staff/i);
 });
 
-test("makes Overview the project homepage", async () => {
-  const html = await (await render("/")).text();
+test("keeps the original project overview in Research", async () => {
+  const html = await (await render("/research")).text();
   assert.match(html, /How are UK small businesses using AI\?/);
   assert.match(html, /Explore UK research by business size and sector/);
   assert.match(html, /What can an SME conclude from the national figures\?/);
@@ -343,18 +343,10 @@ test("makes Overview the project homepage", async () => {
 
 test("keeps About and Methods transparent and independently addressable", async () => {
   const about = await (await render("/about")).text();
-  assert.match(about, /Research profile/);
-  assert.match(about, /MSc with Merit in International Business Economics/);
-  assert.match(about, /How DAL conducts its research\./);
-  assert.match(about, />Truth</);
-  assert.match(about, />Clarity</);
-  assert.match(about, />Craft</);
-  assert.match(about, />Agency</);
-  assert.match(about, />Progress</);
-  assert.match(about, /practical business cases/);
-  assert.match(about, /technical guides/);
-  assert.match(about, /benedict\.moricz@gmail\.com/);
-
+  assert.match(about, /DAL examines how businesses use AI/);
+  assert.doesNotMatch(about, /mailto:|gmail|MSc|Benedek|Benedict/i);
+  assert.ok((await (await render("/")).text()).includes("DAL-20261230-01"));
+  assert.match(await (await render("/hu/news/ai-use-2026")).text(), /17,5%/);
   const methods = await (await render("/methods")).text();
   assert.match(methods, /How we select sources and interpret the figures/);
   assert.match(methods, /secondary data only/i);
@@ -455,4 +447,29 @@ test("uses the shared DAL multi-page publication theme and generated share card"
   assert.ok(shareCard.length > 100_000, "share image should be a full-resolution asset");
   assert.doesNotMatch(css, /--yellow|#f6c95c|#fff6d7/i);
   assert.doesNotMatch(css, /background: var\(--navy-deep\)/);
+});
+
+test("keeps the bilingual lead edition separate from the published archive", async () => {
+  for (const prefix of ["", "/hu"]) {
+    const home = await (await render(prefix || "/")).text();
+    const slug = prefix + "/news/ai-use-2026";
+    const article = await (await render(slug)).text();
+    for (const html of [home, article]) {
+      assert.match(html, /data-edition="DAL-20261230-01" data-version="v2"/);
+      assert.doesNotMatch(html, /noindex|Private proof|Belső terv|Wording approved for private review/i);
+      assert.match(html, /DAL Research &amp; Intelligence/);
+      assert.match(html, /SME_Report_02_AI_Adoption_and_System_Integration_by_Size.pdf/);
+      assert.match(html, /construction-tender-lab#tender-lab/);
+      assert.doesNotMatch(html, /<(form|textarea|iframe|input)\b/i);
+    }
+    assert.ok(home.includes('href="' + slug + '"'));
+    assert.match(home, /six-person firm is outside|hatfős cég kimarad/);
+    assert.match(home, /Self-employed people count|önfoglalkoztatók is beleszámítanak/);
+    assert.match(home, /No live AI or input|Nincs adatbevitel vagy élő MI/);
+    assert.match(home, /182[.,]60/);
+    assert.match(article, /id="sources"/);
+    assert.match(article, /ddn-20261215-2/);
+    assert.match(article, /106920\.pdf/);
+  }
+  assert.doesNotMatch(await (await render("/news")).text(), /data-version="v2"/);
 });

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { nonNegativeInput } from "../../numeric-input";
 
 const requirements = [
@@ -13,6 +13,7 @@ const requirements = [
 const stages = ["Opportunity gate", "Requirements", "Evidence", "Draft control", "Challenge", "Assurance"];
 
 export function TenderWorkspace() {
+  const stageNav = useRef<HTMLElement>(null);
   const [stage, setStage] = useState(0);
   const [reviewed, setReviewed] = useState<string[]>([]);
   const [approved, setApproved] = useState<string[]>([]);
@@ -54,7 +55,29 @@ export function TenderWorkspace() {
     if (approved.includes(id)) setResolved(resolved.filter(item => item !== id));
   }
 
-  function reset() { setStage(0); setReviewed([]); setApproved([]); setResolved([]); setBaselineHours(48); setPilotHours(32); setReviewHours(8); }
+  // Keep the new heading and its keyboard controls visible without scrolling on initial load.
+  function revealStage() {
+    const nav = stageNav.current;
+    const title = nav?.parentElement?.querySelector(".tenderStageIntro h3");
+    if (!nav || !title) return;
+    const headerBottom = document.querySelector(".siteHeader")?.getBoundingClientRect().bottom ?? 0;
+    if (nav.getBoundingClientRect().top < headerBottom || title.getBoundingClientRect().bottom > window.innerHeight) {
+      nav.scrollIntoView({ block: "start", behavior: "instant" });
+    }
+  }
+
+  const previousStage = useRef(stage);
+  useLayoutEffect(() => {
+    if (previousStage.current !== stage) revealStage();
+    previousStage.current = stage;
+  }, [stage]);
+
+  function showStage(index: number) {
+    if (index === stage) revealStage();
+    setStage(index);
+  }
+
+  function reset() { showStage(0); setReviewed([]); setApproved([]); setResolved([]); setBaselineHours(48); setPilotHours(32); setReviewHours(8); }
 
   function exportSession() {
     const payload = { scenario: "Northstar Build Ltd — fictional", decision, reviewed, approved, resolved, illustrativeHours: { baselineHours, pilotHours, reviewHours, netHours } };
@@ -65,7 +88,7 @@ export function TenderWorkspace() {
   return <section className="tenderWorkspace" id="tender-lab">
     <header><div><span>FICTIONAL BID · COMMUNITY-CENTRE REFURBISHMENT</span><h2>Northstar Build Ltd tender control room</h2><p>Deterministic synthetic workflow. Inputs stay in this browser and are not sent to DAL or an AI model.</p></div><div className="tenderStatus"><span>Completion</span><strong>{completion}%</strong><i><b style={{width: `${completion}%`}} /></i></div></header>
 
-    <nav aria-label="Tender workstations">{stages.map((label,index) => <button key={label} type="button" aria-current={stage === index ? "step" : undefined} className={stage === index ? "active" : ""} onClick={() => setStage(index)}><span>{String(index+1).padStart(2,"0")}</span>{label}</button>)}</nav>
+    <nav ref={stageNav} aria-label="Tender workstations">{stages.map((label,index) => <button key={label} type="button" aria-current={stage === index ? "step" : undefined} className={stage === index ? "active" : ""} onClick={() => showStage(index)}><span>{String(index+1).padStart(2,"0")}</span>{label}</button>)}</nav>
 
     <div className="tenderStageIntro"><div><span>WORKSTATION {stage+1}</span><h3>{stageText[0]}</h3><p>{stageText[1]}</p></div><strong className={decision === "HOLD" ? "hold" : "ready"}>{decision}</strong></div>
 
